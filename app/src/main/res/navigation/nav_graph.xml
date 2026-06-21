@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/noteListFragment">
+
+    <fragment
+        android:id="@+id/noteListFragment"
+        android:name="com.example.jishiben.ui.notelist.NoteListFragment"
+        android:label="@string/title_notes"
+        tools:layout="@layout/fragment_note_list">
+
+        <action
+            android:id="@+id/action_noteList_to_noteDetail"
+            app:destination="@id/noteDetailFragment" />
+
+        <action
+            android:id="@+id/action_noteList_to_addEdit"
+            app:destination="@id/addEditNoteFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/noteDetailFragment"
+        android:name="com.example.jishiben.ui.notedetail.NoteDetailFragment"
+        android:label="@string/title_note_detail"
+        tools:layout="@layout/fragment_note_detail">
+
+        <argument
+            android:name="noteId"
+            android:defaultValue="0L"
+            app:argType="long" />
+
+        <action
+            android:id="@+id/action_noteDetail_to_addEdit"
+            app:destination="@id/addEditNoteFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addEditNoteFragment"
+        android:name="com.example.jishiben.ui.addedit.AddEditNoteFragment"
+        android:label="@string/title_new_note"
+        tools:layout="@layout/fragment_add_edit_note">
+
+        <argument
+            android:name="noteId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+
+</navigation>

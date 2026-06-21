@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">记事本</string>
+    <string name="action_settings">设置</string>
+
+    <!-- 笔记列表 -->
+    <string name="title_notes">笔记</string>
+    <string name="empty_notes">暂无笔记</string>
+    <string name="empty_notes_hint">点击 + 按钮创建你的第一条笔记</string>
+    <string name="search_hint">搜索笔记…</string>
+
+    <!-- 笔记详情 -->
+    <string name="title_note_detail">笔记</string>
+    <string name="action_edit">编辑</string>
+    <string name="action_delete">删除</string>
+    <string name="label_created">创建时间：%1$s</string>
+    <string name="label_updated">更新时间：%1$s</string>
+
+    <!-- 新建 / 编辑笔记 -->
+    <string name="title_new_note">新建笔记</string>
+    <string name="title_edit_note">编辑笔记</string>
+    <string name="action_save">保存</string>
+    <string name="hint_note_title">标题</string>
+    <string name="hint_note_content">内容</string>
+    <string name="error_title_required">标题不能为空</string>
+
+    <!-- 删除对话框 -->
+    <string name="dialog_delete_title">删除笔记</string>
+    <string name="dialog_delete_message">确定要删除这条笔记吗？此操作无法撤销。</string>
+    <string name="dialog_delete_confirm">删除</string>
+    <string name="dialog_delete_cancel">取消</string>
+</resources>
