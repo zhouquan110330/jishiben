@@ -68,6 +68,7 @@ class MainActivity : AppCompatActivity() {
         menuInflater.inflate(R.menu.menu_main, menu)
 
         val searchItem = menu.findItem(R.id.action_search)
+
         searchView = searchItem.actionView as? SearchView
         searchView?.apply {
             queryHint = getString(R.string.search_hint)

@@ -15,6 +15,7 @@ import com.example.jishiben.MainActivity
 import com.example.jishiben.NoteApplication
 import com.example.jishiben.R
 import com.example.jishiben.databinding.FragmentNoteListBinding
+import com.example.jishiben.util.UiState
 
 class NoteListFragment : Fragment() {
 
@@ -64,12 +65,28 @@ class NoteListFragment : Fragment() {
     }
 
     private fun observeNotes() {
-        viewModel.filteredNotes.observe(viewLifecycleOwner) { notes ->
-            adapter.submitList(notes)
+        viewModel.filteredNotes.observe(viewLifecycleOwner) { state ->
+            when (state) {
+                is UiState.Loading -> {
+                    binding.recyclerNotes.isVisible = false
+                    binding.emptyState.isVisible = false
+                    binding.layoutError.isVisible = false
+                }
+                is UiState.Success -> {
+                    adapter.submitList(state.data)
 
-            val isEmpty = notes.isEmpty()
-            binding.recyclerNotes.isVisible = !isEmpty
-            binding.emptyState.isVisible = isEmpty
+                    val isEmpty = state.data.isEmpty()
+                    binding.recyclerNotes.isVisible = !isEmpty
+                    binding.emptyState.isVisible = isEmpty
+                    binding.layoutError.isVisible = false
+                }
+                is UiState.Error -> {
+                    binding.recyclerNotes.isVisible = false
+                    binding.emptyState.isVisible = false
+                    binding.layoutError.isVisible = true
+                    binding.textError.text = state.message
+                }
+            }
         }
     }
 
@@ -79,7 +96,6 @@ class NoteListFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        // 取消注册，避免持有已销毁的 Fragment 引用
         (requireActivity() as? MainActivity)?.unregisterNoteListFragment()
         _binding = null
     }

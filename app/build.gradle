@@ -60,8 +60,18 @@ dependencies {
     implementation libs.androidx.room.ktx
     kapt libs.androidx.room.compiler
     implementation libs.androidx.lifecycle.viewmodel.ktx
+    implementation "androidx.datastore:datastore-preferences:1.1.1"
+    // Unit tests
     testImplementation libs.junit
+    testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1"
+    testImplementation "app.cash.turbine:turbine:1.0.0"
+    testImplementation "org.mockito:mockito-core:5.10.0"
+    testImplementation "androidx.arch.core:core-testing:2.2.0"
+
+    // Instrumented tests
     androidTestImplementation libs.androidx.espresso.core
     androidTestImplementation libs.androidx.junit
+    androidTestImplementation "androidx.room:room-testing:2.7.0"
+    androidTestImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1"
 }
 

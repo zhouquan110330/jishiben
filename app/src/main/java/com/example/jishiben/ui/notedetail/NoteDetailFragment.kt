@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
@@ -14,6 +15,7 @@ import com.example.jishiben.NoteApplication
 import com.example.jishiben.R
 import com.example.jishiben.databinding.FragmentNoteDetailBinding
 import com.example.jishiben.util.DateUtils
+import com.example.jishiben.util.UiState
 
 class NoteDetailFragment : Fragment() {
 
@@ -58,8 +60,7 @@ class NoteDetailFragment : Fragment() {
         binding.toolbar.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.action_edit -> {
-                    val note = viewModel.note.value ?: return@setOnMenuItemClickListener true
-                    navigateToEdit(note.id)
+                    navigateToEdit(noteId)
                     true
                 }
                 R.id.action_delete -> {
@@ -72,28 +73,40 @@ class NoteDetailFragment : Fragment() {
     }
 
     private fun observeNote() {
-        viewModel.note.observe(viewLifecycleOwner) { note ->
-            if (note != null) {
-                binding.textDetailTitle.text = note.title
-                binding.textDetailContent.text = note.content
-                binding.textDetailCreated.text = getString(
-                    R.string.label_created,
-                    DateUtils.formatTimestamp(note.createdAt)
-                )
-                binding.textDetailUpdated.text = getString(
-                    R.string.label_updated,
-                    DateUtils.formatTimestamp(note.updatedAt)
-                )
+        viewModel.note.observe(viewLifecycleOwner) { state ->
+            when (state) {
+                is UiState.Loading -> {
+                    binding.layoutContent.isVisible = false
+                    binding.layoutError.isVisible = false
+                }
+                is UiState.Success -> {
+                    val note = state.data
+                    binding.layoutContent.isVisible = true
+                    binding.layoutError.isVisible = false
+                    binding.textDetailTitle.text = note.title
+                    binding.textDetailContent.text = note.content
+                    binding.textDetailCreated.text = getString(
+                        R.string.label_created,
+                        DateUtils.formatTimestamp(note.createdAt)
+                    )
+                    binding.textDetailUpdated.text = getString(
+                        R.string.label_updated,
+                        DateUtils.formatTimestamp(note.updatedAt)
+                    )
+                }
+                is UiState.Error -> {
+                    binding.layoutContent.isVisible = false
+                    binding.layoutError.isVisible = true
+                    binding.textDetailError.text = state.message
+                }
             }
         }
     }
 
     private fun setupClickListeners() {
         binding.btnEdit.setOnClickListener {
-            val note = viewModel.note.value ?: return@setOnClickListener
-            navigateToEdit(note.id)
+            navigateToEdit(noteId)
         }
-
         binding.btnDelete.setOnClickListener {
             showDeleteConfirmation()
         }
@@ -111,8 +124,9 @@ class NoteDetailFragment : Fragment() {
             .setTitle(R.string.dialog_delete_title)
             .setMessage(R.string.dialog_delete_message)
             .setPositiveButton(R.string.dialog_delete_confirm) { _, _ ->
-                viewModel.deleteNote()
-                findNavController().navigateUp()
+                viewModel.deleteNote {
+                    findNavController().navigateUp()
+                }
             }
             .setNegativeButton(R.string.dialog_delete_cancel, null)
             .show()

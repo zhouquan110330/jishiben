@@ -9,13 +9,11 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import androidx.lifecycle.lifecycleScope
 import com.example.jishiben.NoteApplication
 import com.example.jishiben.R
 import com.example.jishiben.databinding.FragmentAddEditNoteBinding
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import com.example.jishiben.util.NoteValidator
+import com.example.jishiben.util.UiState
 
 class AddEditNoteFragment : Fragment() {
 
@@ -50,6 +48,7 @@ class AddEditNoteFragment : Fragment() {
 
         setupToolbar()
         observeViewModel()
+        observeSaveState()
     }
 
     private fun setupToolbar() {
@@ -60,7 +59,7 @@ class AddEditNoteFragment : Fragment() {
         binding.toolbar.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.action_save -> {
-                    saveNote()
+                    onSaveClicked()
                     true
                 }
                 else -> false
@@ -89,26 +88,33 @@ class AddEditNoteFragment : Fragment() {
         }
     }
 
-    private fun saveNote() {
-        val title = binding.editTitle.text?.toString()?.trim() ?: ""
-        if (title.isEmpty()) {
-            binding.textInputTitle.error = getString(R.string.error_title_required)
+    private fun observeSaveState() {
+        viewModel.saveState.observe(viewLifecycleOwner) { state ->
+            when (state) {
+                is UiState.Loading -> { /* 保存中 — 由 ViewModel 主导 */ }
+                is UiState.Success -> {
+                    findNavController().navigateUp()
+                    viewModel.resetSaveState()
+                }
+                is UiState.Error -> {
+                    binding.textInputTitle.error = state.message
+                }
+            }
+        }
+    }
+
+    private fun onSaveClicked() {
+        val title = binding.editTitle.text?.toString() ?: ""
+        val content = binding.editContent.text?.toString() ?: ""
+
+        val validation = NoteValidator.validate(title, content)
+        if (!validation.isValid) {
+            binding.textInputTitle.error = validation.titleError
             return
         }
         binding.textInputTitle.error = null
 
-        val content = binding.editContent.text?.toString()?.trim() ?: ""
-
-        viewModel.title.value = title
-        viewModel.content.value = content
-
-        // 用 lifecycleScope 绑定生命周期，避免协程泄漏
-        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
-            viewModel.saveNoteSync()
-            withContext(Dispatchers.Main) {
-                findNavController().navigateUp()
-            }
-        }
+        viewModel.save()
     }
 
     override fun onDestroyView() {
