@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace 'com.example.jishiben'
+    namespace 'com.zhouquan.jishiben'
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -13,7 +13,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.example.jishiben"
+        applicationId "com.zhouquan.jishiben"
         minSdk 24
         targetSdk 36
         versionCode 1

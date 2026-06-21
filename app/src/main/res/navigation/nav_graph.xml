@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/noteListFragment"
-        android:name="com.example.jishiben.ui.notelist.NoteListFragment"
+        android:name="com.zhouquan.jishiben.ui.notelist.NoteListFragment"
         android:label="@string/title_notes"
         tools:layout="@layout/fragment_note_list">
 
@@ -22,7 +22,7 @@
 
     <fragment
         android:id="@+id/noteDetailFragment"
-        android:name="com.example.jishiben.ui.notedetail.NoteDetailFragment"
+        android:name="com.zhouquan.jishiben.ui.notedetail.NoteDetailFragment"
         android:label="@string/title_note_detail"
         tools:layout="@layout/fragment_note_detail">
 
@@ -38,7 +38,7 @@
 
     <fragment
         android:id="@+id/addEditNoteFragment"
-        android:name="com.example.jishiben.ui.addedit.AddEditNoteFragment"
+        android:name="com.zhouquan.jishiben.ui.addedit.AddEditNoteFragment"
         android:label="@string/title_new_note"
         tools:layout="@layout/fragment_add_edit_note">
 

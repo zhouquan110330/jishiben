@@ -80,7 +80,7 @@ Key decisions:
 ## 📂 Project Structure
 
 ```
-app/src/main/java/com/example/jishiben/
+app/src/main/java/com/zhouquan/jishiben/
 ├── data/
 │   ├── NoteEntity.kt          # Room entity
 │   ├── NoteDao.kt             # Data Access Object (DAO)
