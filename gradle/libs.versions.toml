@@ -1,6 +1,6 @@
 [versions]
-agp = "9.2.1"
-kotlin = "2.0.21"
+agp = "8.2.2"
+kotlin = "1.9.22"
 coreKtx = "1.10.1"
 junit = "4.13.2"
 junitVersion = "1.1.5"
@@ -11,7 +11,7 @@ constraintlayout = "2.1.4"
 activityKtx = "1.8.0"
 navigationFragmentKtx = "2.6.0"
 navigationUiKtx = "2.6.0"
-room = "2.7.0"
+room = "2.6.1"
 lifecycleViewmodelKtx = "2.7.0"
 
 [libraries]
