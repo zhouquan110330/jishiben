@@ -1,31 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 应用基础信息 -->
     <string name="app_name">记事本</string>
-    <string name="action_settings">设置</string>
 
-    <!-- 笔记列表 -->
-    <string name="title_notes">笔记</string>
-    <string name="empty_notes">暂无笔记</string>
-    <string name="empty_notes_hint">点击 + 按钮创建你的第一条笔记</string>
-    <string name="search_hint">搜索笔记…</string>
+    <!-- 登录/注册页 -->
+    <string name="remember_password">记住密码</string>
+    <string name="btn_forget_pwd">忘记密码？</string>
+    <string name="btn_login">登录</string>
+    <string name="btn_register">注册账号</string>
 
-    <!-- 笔记详情 -->
-    <string name="title_note_detail">笔记</string>
-    <string name="action_edit">编辑</string>
-    <string name="action_delete">删除</string>
-    <string name="label_created">创建时间：%1$s</string>
-    <string name="label_updated">更新时间：%1$s</string>
+    <!-- 主界面 -->
+    <string name="hint_search">搜索笔记标题/内容</string>
+    <string name="btn_add_note">新建笔记</string>
+    <string name="select_bg">更换背景</string>
+    <string name="select_tag_prompt">选择标签</string>
+    <string name="filter_tag_prompt">按标签筛选</string>
+    <string name="filter_time_prompt">按时间筛选</string>
 
-    <!-- 新建 / 编辑笔记 -->
-    <string name="title_new_note">新建笔记</string>
-    <string name="title_edit_note">编辑笔记</string>
-    <string name="action_save">保存</string>
-    <string name="hint_note_title">标题</string>
-    <string name="hint_note_content">内容</string>
-    <string name="error_title_required">标题不能为空</string>
+    <!-- 笔记编辑页 -->
+    <string name="note_title_hint">笔记标题</string>
+    <string name="note_content_hint">笔记内容</string>
+    <string name="select_image">选图</string>
+    <string name="remove_image">移除</string>
+    <string name="note_image_preview">笔记图片预览</string>
+    <string name="text_size_label">字体大小：</string>
+    <string name="text_color_label">字体颜色：</string>
+    <string name="small">小</string>
+    <string name="medium">中</string>
+    <string name="large">大</string>
+    <string name="save_note">保存笔记</string>
+    <string name="set_remind">设置提醒</string>
 
-    <!-- 删除对话框 -->
-    <string name="dialog_delete_title">删除笔记</string>
-    <string name="dialog_delete_message">确定要删除这条笔记吗？此操作无法撤销。</string>
-    <string name="dialog_delete_confirm">删除</string>
-    <string name="dialog_delete_cancel">取消</string>
+    <!-- 颜色无障碍描述 -->
+    <string name="color_black">黑色</string>
+    <string name="color_red">红色</string>
+    <string name="color_blue">蓝色</string>
+    <string name="color_green">绿色</string>
+
+    <!-- 标签数组 -->
+    <string-array name="tag_list">
+        <item>未分类</item>
+        <item>工作</item>
+        <item>生活</item>
+        <item>学习</item>
+    </string-array>
+
+    <string-array name="filter_tag_list">
+        <item>全部标签</item>
+        <item>未分类</item>
+        <item>工作</item>
+        <item>生活</item>
+        <item>学习</item>
+    </string-array>
+
+    <string-array name="time_filter_list">
+        <item>全部时间</item>
+        <item>今日笔记</item>
+        <item>近7天笔记</item>
+    </string-array>
 </resources>
